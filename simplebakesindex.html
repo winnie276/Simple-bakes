@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Bakes</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --card: #f9fafb;
+      --border: #e5e7eb;
+      --accent: #b45309;
+      --accent-text: #ffffff;
+    }
+
+    body.dark {
+      --bg: #111827;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --card: #1f2937;
+      --border: #374151;
+      --accent: #d97706;
+      --accent-text: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg);
+      padding: 1rem;
+    }
+
+    .nav-container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    nav a.active,
+    nav a:hover {
+      background-color: var(--card);
+      color: var(--accent);
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background-color: var(--card);
+      color: var(--text);
+      padding: 0.4rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    main {
+      max-width: 900px;
+      width: 100%;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      flex: 1;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 1rem;
+    }
+
+    .card-body h3 {
+      margin-bottom: 0.25rem;
+    }
+
+    .price {
+      color: var(--accent);
+      font-weight: bold;
+      margin-bottom: 0.4rem;
+    }
+
+    form {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+      max-width: 500px;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 0.35rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      padding: 0.65rem 1.25rem;
+      font-weight: bold;
+      width: 100%;
+    }
+
+    .message {
+      margin-top: 1rem;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+
+    .error {
+      color: #dc2626;
+    }
+
+    .success {
+      color: #16a34a;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--border);
+      }
+
+      nav.open {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="logo" onclick="showPage('home')">Simple Bakes</a>
+
+      <div class="nav-controls">
+        <button type="button" id="themeToggle" aria-label="Toggle dark mode">Dark Mode</button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">Menu</button>
+      </div>
+
+      <nav id="navMenu" aria-label="Main navigation">
+        <a href="#home" id="link-home" class="active" onclick="showPage('home')">Home</a>
+        <a href="#contact" id="link-contact" onclick="showPage('contact')">Contact / Order</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Home Page -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <h1>Fresh Homemade Bakes</h1>
+        <p>Simple, freshly made pastries and snacks crafted with care.</p>
+      </div>
+
+      <h2>Our Menu</h2>
+      <div class="grid">
+        <article class="card">
+          <img
+            src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80"
+            alt="Freshly glazed ring doughnuts arranged on a tray"
+          />
+          <div class="card-body">
+            <h3>Ring Doughnuts</h3>
+            <p class="price">GH₵ 15</p>
+            <p>Soft, lightly sweetened ring doughnuts fried to golden perfection.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80"
+            alt="Golden baked scones ready to serve"
+          />
+          <div class="card-body">
+            <h3>Buttery Scones</h3>
+            <p class="price">GH₵ 20</p>
+            <p>Classic flaky scones that pair well with tea or coffee.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80"
+            alt="Crispy golden samosas served on a plate"
+          />
+          <div class="card-body">
+            <h3>Crispy Samosas</h3>
+            <p class="price">GH₵ 25</p>
+            <p>Savory stuffed pastries baked and crisped for snack time.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact / Order Page -->
+    <section id="contact" class="page">
+      <div class="hero">
+        <h1>Contact &amp; Order</h1>
+        <p>Send us a message or place a simple order below.</p>
+      </div>
+
+      <form id="orderForm" novalidate>
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="item">Select Item</label>
+          <select id="item" name="item" required>
+            <option value="">-- Choose a bake --</option>
+            <option value="Ring Doughnuts - GH₵ 15">Ring Doughnuts (GH₵ 15)</option>
+            <option value="Buttery Scones - GH₵ 20">Buttery Scones (GH₵ 20)</option>
+            <option value="Crispy Samosas - GH₵ 25">Crispy Samosas (GH₵ 25)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Notes / Quantity</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="E.g., 2 boxes for Saturday"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Submit Order</button>
+        <p id="formMessage" class="message" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Simple Bakes &middot; Built by <a href="https://github.com/winnie276" target="_blank" rel="noopener noreferrer">winnie276</a></p>
+  </footer>
+
+  <script>
+    // 1. Page Switching (Shared Navigation)
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(section => {
+        section.classList.remove('active');
+      });
+      document.querySelectorAll('nav a').forEach(link => {
+        link.classList.remove('active');
+      });
+
+      document.getElementById(pageId).classList.add('active');
+      document.getElementById('link-' + pageId).classList.add('active');
+
+      // Close mobile menu after clicking a link
+      document.getElementById('navMenu').classList.remove('open');
+    }
+
+    // 2. Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+    });
+
+    // 3. Saved Dark / Light Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme');
+
+    if (savedTheme === 'dark') {
+      document.body.classList.add('dark');
+      themeToggle.textContent = 'Light Mode';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      themeToggle.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    // 4. Form Validation
+    const orderForm = document.getElementById('orderForm');
+    const formMessage = document.getElementById('formMessage');
+
+    orderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const item = document.getElementById('item').value;
+
+      if (!name || !email || !item) {
+        formMessage.textContent = 'Please fill in your name, email, and select an item.';
+        formMessage.className = 'message error';
+        return;
+      }
+
+      if (!email.includes('@')) {
+        formMessage.textContent = 'Please enter a valid email address.';
+        formMessage.className = 'message error';
+        return;
+      }
+
+      formMessage.textContent = `Thank you, ${name}! Your request for "${item}" has been received.`;
+      formMessage.className = 'message success';
+      orderForm.reset();
+    });
+  </script>
+</body>
+</html>
